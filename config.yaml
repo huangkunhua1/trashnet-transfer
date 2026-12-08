@@ -1,0 +1,20 @@
+data:
+  root: "data/dataset-resized"        # 解压后含 6 个类别子文件夹
+  split_dir: "data/split"             # split_data.py 生成的划分清单
+  num_classes: 6
+  img_size: 224
+
+training:
+  seeds: [42, 123, 2026]
+  epochs: 40
+  patience: 7
+  batch_size: 32
+  num_workers: 2
+  label_smoothing: 0.1
+  lr_head: 1.0e-3
+  lr_backbone: 1.0e-5                  # 仅解冻 layer4 时使用
+  weight_decay: 1.0e-4
+  use_weighted_sampler: true          # 对 trash 类做轻度过采样
+
+output:
+  dir: "runs"
